@@ -14,12 +14,14 @@
 
 :root {
   color-scheme: dark;
-  --night: #0f0f1e;
+  --night: #070b16;
+  --panel: #0d1424;
+  --card: #101a2e;
   --text: #e2e8f0;
   --muted: #a8b2c9;
   --accent: #a5a7ff;
   --gradient: linear-gradient(135deg, #667eea, #764ba2);
-  --header-height: 5.25rem;
+  --header-height: 4.75rem;
   font-size: clamp(100%, 1.105vw, 131.25%);
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
@@ -27,7 +29,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  background: radial-gradient(ellipse 80% 22rem at center bottom, #6366f119, transparent), var(--night);
+  background: var(--night);
   color: var(--text);
   font: 400 1rem/1.65 Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -42,8 +44,8 @@ h1, h2, h3, h4 { color: white; line-height: 1.25; }
 .site-header {
   position: fixed;
   inset: 0 0 auto;
-  background: rgb(15 15 30 / 90%);
-  backdrop-filter: blur(16px);
+  background: rgb(7 11 22 / 80%);
+  backdrop-filter: blur(12px);
   z-index: 10;
 }
 
@@ -99,22 +101,9 @@ nav li a:hover, nav li a:focus-visible { color: var(--accent); }
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: clamp(8rem, 95svh - 28.4rem, 12.8rem) 2rem 1.3rem;
-}
-
-/* Extend the glow past the fold so it fades into the About section. */
-#hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -60%;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 21% 30% at 2% 6%, #6778db36, transparent),
-    radial-gradient(ellipse 20% 30% at 98% 58%, #c766cf32, transparent),
-    radial-gradient(ellipse 23% 36% at 72% 62%, #478bb926, transparent);
+  min-height: calc(100vh - 2.75rem);
+  min-height: calc(100svh - 2.75rem);
+  padding: calc(var(--header-height) + 3.25rem) 2rem 1.5rem;
 }
 
 #particles {
@@ -184,16 +173,17 @@ h1 span {
   font: 400 1.5rem/1.6 "JetBrains Mono", monospace;
   min-height: 1.6em;
   margin-bottom: 1.6rem;
+  white-space: nowrap;
 }
 
-.role:empty::before {
+.role.is-typing::after {
   content: "";
   display: inline-block;
   width: 2px;
-  height: 1.15em;
+  height: 1.1em;
   vertical-align: middle;
-  margin-left: .15em;
-  background: #7777f4;
+  margin-left: .1em;
+  background: #8b7bff;
 }
 
 .lead {
@@ -229,7 +219,7 @@ h1 span {
   inset: 0;
   overflow: hidden;
   border-radius: 50%;
-  box-shadow: 0 0 2.4rem rgb(99 102 241 / 37%);
+  box-shadow: 0 0 4.375rem rgb(77 212 255 / 20%);
 }
 
 .portrait img {
@@ -262,7 +252,8 @@ h1 span {
 
 /* Portfolio content */
 .section { padding: 5rem 1.5rem; }
-#about { padding-top: 7rem; }
+#about { padding-top: 2.75rem; }
+#projects, #courses { background: var(--panel); }
 .wrap { width: min(100%, 58rem); margin-inline: auto; }
 h2 {
   font-size: clamp(2rem, 4vw, 2.75rem);
@@ -281,7 +272,7 @@ h2 {
 
 .courses { grid-template-columns: 1.35fr 1fr; }
 .box, .project {
-  background: rgb(255 255 255 / 4%);
+  background: var(--card);
   padding: 1.5rem;
   border-radius: 1rem;
 }
@@ -346,7 +337,7 @@ footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .8
 }
 
 @media (max-width: 47em) {
-  :root { --header-height: 4.5rem; }
+  :root { --header-height: 4.125rem; }
   .brand { font-size: .94rem; gap: .6rem; }
   .monogram { width: 2.3rem; }
   .menu-toggle:not([hidden]) {
@@ -370,7 +361,7 @@ footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .8
     left: 0;
     width: 100%;
     gap: 0;
-    background: #131327;
+    background: var(--panel);
     box-shadow: 0 1rem 1rem #05051330;
     flex-direction: column;
     align-items: stretch;
@@ -385,14 +376,8 @@ footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .8
     padding: 0;
   }
   #hero {
-    padding: calc(var(--header-height) + 2.25rem) 1rem 2.75rem;
-  }
-  #hero::before {
-    bottom: -25%;
-    background:
-      radial-gradient(ellipse 55% 22% at 0 10%, #6778db30, transparent),
-      radial-gradient(ellipse 72% 34% at 90% 20%, #478bb921, transparent),
-      radial-gradient(ellipse 48% 25% at 95% 72%, #c766cf21, transparent);
+    min-height: calc(100svh - 1.75rem);
+    padding: calc(var(--header-height) + 1.75rem) 1rem 2.75rem;
   }
   .hero-layout { grid-template-columns: minmax(0, 27rem); gap: 2.2rem; text-align: center; }
   .photo { width: clamp(9.5rem, min(54vw, 25svh), 15.5rem); grid-row: 1; }
@@ -403,7 +388,8 @@ footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .8
   .lead { font-size: 1rem; margin: 0 auto 1.55rem; max-width: 24rem; }
   .actions { gap: .75rem; justify-content: center; }
   .btn { font-size: .95rem; padding: .8rem min(5.5vw, 1.5rem); }
-  .section, #about, #contact { padding: 3rem 1.25rem; }
+  .section, #contact { padding: 3rem 1.25rem; }
+  #about { padding-top: 1.75rem; }
   .skills, .courses, .education { grid-template-columns: minmax(0, 1fr); }
   .summary { font-size: 1rem; }
   .project h3 { font-size: 1.16rem; }

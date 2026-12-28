@@ -1,3 +1,39 @@
+// Type the first title on load. Keep the changing text independent of canvas effects.
+function startRoleCycle() {
+  const role = document.querySelector('.role');
+  const titles = [role.textContent, 'M.Sc. Mathematics Student', 'Predictive Modeler', 'Data Scientist'];
+  let index = 0;
+  let letters = 0;
+  let deleting = false;
+  let timer;
+
+  function update() {
+    const title = titles[index];
+    letters += deleting ? -1 : 1;
+    role.textContent = title.slice(0, letters);
+    role.classList.toggle('is-typing', letters < title.length);
+
+    let delay = deleting ? 50 : 100;
+    if (letters === title.length) {
+      deleting = true;
+      delay = 2000;
+    } else if (letters === 0) {
+      index = (index + 1) % titles.length;
+      deleting = false;
+      delay = 400;
+    }
+    timer = setTimeout(update, delay);
+  }
+
+  update();
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(timer);
+    if (!document.hidden) update();
+  });
+}
+
+startRoleCycle();
+
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('nav');
 menu.hidden = false;
@@ -21,34 +57,11 @@ nav.addEventListener('focusout', event => {
 });
 matchMedia('(max-width: 47em)').addEventListener('change', () => setMenu(false));
 
-// One complete cycle takes about 20 seconds. Leave the text in place for reduced motion.
-const roles = ['Data Scientist', 'MLOps Engineer', 'M.Sc. Mathematics Student', 'Predictive Modeler'];
-const role = document.querySelector('.role');
-let roleIndex = 0;
-let erasing = true;
-let typeTimer;
-
-function typeRole() {
-  const label = roles[roleIndex];
-  const length = role.textContent.length + (erasing ? -1 : 1);
-  role.textContent = label.slice(0, length);
-  let delay = erasing ? 50 : 100;
-  if (length === 0) {
-    roleIndex = (roleIndex + 1) % roles.length;
-    erasing = false;
-    delay = 400;
-  } else if (length === label.length) {
-    erasing = true;
-    delay = 1950;
-  }
-  typeTimer = setTimeout(typeRole, delay);
-}
-
-// A low-density field behind the intro, capped to limit work on large screens.
+// Navy background with moving violet points and short cyan connections.
 const canvas = document.querySelector('#particles');
 const ctx = canvas.getContext('2d');
 let points = [];
-let width, height, scale;
+let width, height;
 let frame;
 let lastFrame = 0;
 
@@ -59,32 +72,30 @@ function sizeField() {
   canvas.width = width * dpr;
   canvas.height = height * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  scale = Math.min(1.35, Math.max(.85, width / 1440));
-  const count = Math.min(85, Math.round(width * height / (12500 * scale * scale)));
+  const count = Math.min(90, Math.floor(width * height / 16000));
   points = Array.from({length: count}, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    vx: (Math.random() - .5) * 15,
-    vy: (Math.random() - .5) * 15,
-    r: (.9 + Math.random() * 1.85) * scale
+    vx: (Math.random() - .5) * 21,
+    vy: (Math.random() - .5) * 21
   }));
   drawField(0);
 }
 
 function drawField(dt) {
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = 'rgba(117, 116, 239, .17)';
-  const radius = 116 * scale;
+  ctx.fillStyle = 'rgba(139, 123, 255, .8)';
+  const radius = 140;
   for (const point of points) {
     point.x += point.vx * dt;
     point.y += point.vy * dt;
     if (point.x < 0 || point.x > width) point.vx *= -1;
     if (point.y < 0 || point.y > height) point.vy *= -1;
     ctx.beginPath();
-    ctx.arc(point.x, point.y, point.r, 0, 2 * Math.PI);
+    ctx.arc(point.x, point.y, 2, 0, 2 * Math.PI);
     ctx.fill();
   }
-  ctx.lineWidth = .8;
+  ctx.lineWidth = 1;
   for (let i = 0; i < points.length; i++) {
     const a = points[i];
     for (let j = i + 1; j < points.length; j++) {
@@ -92,7 +103,8 @@ function drawField(dt) {
       const dx = a.x - b.x, dy = a.y - b.y;
       const d2 = dx * dx + dy * dy;
       if (d2 >= radius * radius) continue;
-      ctx.strokeStyle = 'rgba(123, 122, 245, ' + .06 * (1 - d2 / (radius * radius)) + ')';
+      const opacity = .22 * (1 - Math.sqrt(d2) / radius);
+      ctx.strokeStyle = 'rgba(77, 212, 255, ' + opacity + ')';
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -114,23 +126,17 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('#hero');
 let inView = true;
 
-function syncMotion() {
-  clearTimeout(typeTimer);
+function syncBackground() {
   cancelAnimationFrame(frame);
-  if (reduced.matches) {
-    roleIndex = 0;
-    role.textContent = roles[0];
-    erasing = true;
-  } else if (inView && !document.hidden) {
-    typeTimer = setTimeout(typeRole, role.textContent === roles[roleIndex] ? 1950 : 100);
-    if (ctx) frame = requestAnimationFrame(animate);
+  if (ctx && inView && !document.hidden && !reduced.matches) {
+    frame = requestAnimationFrame(animate);
   }
 }
 
 if (ctx) new ResizeObserver(sizeField).observe(hero);
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
-  syncMotion();
+  syncBackground();
 }).observe(hero);
-reduced.addEventListener('change', syncMotion);
-document.addEventListener('visibilitychange', syncMotion);
+reduced.addEventListener('change', syncBackground);
+document.addEventListener('visibilitychange', syncBackground);
