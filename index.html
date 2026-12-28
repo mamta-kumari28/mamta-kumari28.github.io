@@ -32,30 +32,7 @@ nav ul a{color:var(--muted);font-size:.95rem;transition:color .2s}
 nav ul a:hover{color:var(--text)}
 
 /* hero */
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;
-  background:
-    radial-gradient(ellipse 42% 59% at 78% 45%,rgba(77,212,255,.12),transparent 80%),
-    radial-gradient(ellipse 55% 40% at 67% 80%,rgba(139,123,255,.105),transparent 85%),
-    var(--bg);
-}
-#hero::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(circle,rgba(77,212,255,.22) .85px,transparent 1.15px) center/26px 26px;
-  mask-image:radial-gradient(ellipse 48% 65% at 77% 41%,black,transparent);
-}
-.waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.wave{transform-origin:73% 55%;animation:drift 13s ease-in-out infinite alternate}
-.wave.back{animation:drift 17s -9s ease-in-out infinite alternate-reverse}
-@keyframes drift{
-  from{transform:translateY(-1.5%) rotate(1.5deg)}
-  to{transform:translateY(2%) rotate(-2deg)}
-}
-@media(prefers-reduced-motion:reduce){.wave,.wave.back{animation:none}}
-@media(max-width:800px){
-  #hero{background:radial-gradient(ellipse 85% 270px at 50% 225px,rgba(77,212,255,.15),transparent),var(--bg)}
-  #hero::before{mask-image:radial-gradient(ellipse 95% 290px at 50% 220px,black,transparent)}
-  .waves{top:max(18px,50vh - 390px);height:368px}
-}
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px;background:var(--bg)}
 #hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:99px;font-size:.85rem;color:var(--muted);margin-bottom:22px}
 .badge i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 10px #3ddc97}
@@ -67,7 +44,7 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-b
 .btn{padding:12px 26px;border-radius:10px;font-weight:500;border:1px solid var(--line);transition:transform .2s,border-color .2s}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#041018;border:0;font-weight:700}
 .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-.photo{justify-self:center;width:min(340px,80vw);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from 180deg,var(--accent),var(--accent2),var(--accent));box-shadow:0 0 70px rgba(77,212,255,.2)}
+.photo{justify-self:center;width:min(340px,80vw);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from 180deg,var(--accent),var(--accent2),var(--accent))}
 .photo .inner{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg2);display:grid;place-items:center}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo .ph{color:var(--muted);font-size:.9rem;text-align:center;padding:20px}
@@ -151,25 +128,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 24px;b
 </nav>
 
 <header id="hero">
-  <svg class="waves" viewBox="0 0 1440 860" preserveAspectRatio="none" aria-hidden="true" fill="none">
-    <defs>
-      <linearGradient id="ribbon">
-        <stop stop-color="#4dd4ff" stop-opacity=".65"/>
-        <stop offset=".27" stop-color="#8b7bff" stop-opacity=".22"/>
-        <stop offset=".54" stop-color="#8b7bff"/>
-        <stop offset=".84" stop-color="#4dd4ff"/>
-        <stop offset="1" stop-color="#4dd4ff" stop-opacity=".7"/>
-      </linearGradient>
-      <linearGradient id="haze">
-        <stop stop-color="#8b7bff"/>
-        <stop offset=".35" stop-color="#4dd4ff" stop-opacity=".25"/>
-        <stop offset=".7" stop-color="#4dd4ff"/>
-        <stop offset="1" stop-color="#8b7bff"/>
-      </linearGradient>
-    </defs>
-    <g class="wave back" stroke="url(#haze)"></g>
-    <g class="wave front" stroke="url(#ribbon)"></g>
-  </svg>
   <div class="wrap">
     <div>
       <div class="badge"><i></i>Mathematics · IIT Delhi</div>
@@ -267,28 +225,5 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 24px;b
 </section>
 
 <footer>© 2026 Mamta Kumari. All rights reserved.</footer>
-
-<script>
-// Interpolate the curves once. CSS handles the slow drift of each layer.
-function ribbon(selector, start, end, count) {
-  const group = document.querySelector(selector);
-  for (let i = 0; i <= count; i++) {
-    const t = i / count;
-    const points = start.map((v, k) => v + (end[k] - v) * t);
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', 'M -120 ' + points[0] + ' C ' + points.slice(1).join(' '));
-    path.setAttribute('stroke-opacity', .13 + .28 * t * t);
-    path.setAttribute('vector-effect', 'non-scaling-stroke');
-    path.setAttribute('stroke-width', i === count ? 1.25 : .75);
-    group.appendChild(path);
-  }
-}
-ribbon('.back',
-  [640, 270,1050, 410,640, 780,740, 1140,840, 1290,470, 1560,520],
-  [870, 190,560, 480,980, 810,685, 1140,390, 1270,880, 1560,730], 20);
-ribbon('.front',
-  [620, 260,960, 620,640, 890,765, 1160,890, 1260,260, 1560,240],
-  [840, 230,650, 580,970, 920,634, 1260,298, 1150,100, 1560,300], 28);
-</script>
 </body>
 </html>
