@@ -264,18 +264,27 @@ h2 {
 .summary { max-width: 46rem; color: #cbd2e2; font-size: 1.1rem; }
 .subhead { font-size: 1.4rem; margin: 2.5rem 0 1rem; }
 
-.skills, .courses, .education {
+.cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
 .courses { grid-template-columns: 1.35fr 1fr; }
-.box, .project {
-  background: var(--card);
+.cards > * {
+  background-color: var(--card);
   padding: 1.5rem;
   border-radius: 1rem;
+  transition: background-color .22s ease, box-shadow .22s ease;
 }
+
+/* A soft inset edge and glow keep neighboring cards still as the pointer moves. */
+.cards > :is(:hover, :active, :focus-within) {
+  background-color: #191e3a;
+  box-shadow: inset 0 0 0 1px rgb(139 123 255 / 42%),
+              0 0 1.65rem rgb(119 92 255 / 20%);
+}
+.cards > :active { transition-duration: 0s; }
 
 .box :is(h3, h4) { margin-bottom: .85rem; font-size: 1.06rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -289,9 +298,17 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.project { padding: clamp(1.4rem, 4vw, 2.25rem); }
-.project + .project { margin-top: 1.4rem; }
-.project h3 { font-size: 1.35rem; line-height: 1.4; }
+/* Align each pair's headings, tools and descriptions even when a title wraps. */
+@supports (grid-template-rows: subgrid) {
+  .project {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+.project h3 { font-size: 1.3rem; line-height: 1.4; }
 .meta {
   font-size: .85rem;
   color: var(--muted);
@@ -307,8 +324,9 @@ h2 {
 .section ul { padding-left: 1.1rem; font-size: .95rem; color: #cbd2e2; }
 .section li + li { margin-top: .55rem; }
 .section li::marker { color: #888afa; }
-.education { gap: 2rem; margin-top: 2.5rem; }
 .item h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+.item a { color: var(--accent); font-size: .9rem; text-underline-offset: .2em; }
+.item a:hover { text-decoration: underline; }
 .org { color: #cbd2e2; }
 .date { font-size: .85rem; color: var(--muted); }
 
@@ -390,10 +408,10 @@ footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .8
   .btn { font-size: .95rem; padding: .8rem min(5.5vw, 1.5rem); }
   .section, #contact { padding: 3rem 1.25rem; }
   #about { padding-top: 1.75rem; }
-  .skills, .courses, .education { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
   .summary { font-size: 1rem; }
   .project h3 { font-size: 1.16rem; }
-  .box, .project { padding: 1.25rem; }
+  .cards > * { padding: 1.25rem; }
   .meta { font-size: .8rem; }
 }
 

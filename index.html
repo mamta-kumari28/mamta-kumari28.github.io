@@ -8,7 +8,7 @@
   <meta name="description" content="Mamta Kumari, M.Sc. Mathematics student at IIT Delhi. Explore my work in predictive modeling, credit risk, portfolio optimization and document retrieval.">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=network2">
+  <link rel="stylesheet" href="style.css?v=cards3">
   <script src="script.js?v=network2" defer></script>
 </head>
 <body>
@@ -68,7 +68,7 @@
         <h2>About Me</h2>
         <p class="summary">I study mathematics at IIT Delhi. I use machine learning and mathematical optimization to assess credit risk, build investment portfolios and find answers in financial documents.</p>
         <h3 class="subhead">Technical Skills</h3>
-        <div class="skills">
+        <div class="skills cards">
           <div class="box"><h4>Programming</h4><div class="tags"><span>Python</span><span>SQL</span></div></div>
           <div class="box"><h4>Data Analytics</h4><div class="tags"><span>NumPy</span><span>Pandas</span><span>EDA</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Tableau</span></div></div>
           <div class="box"><h4>Machine Learning</h4><div class="tags"><span>Scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span><span>SHAP</span></div></div>
@@ -86,54 +86,60 @@
     <section class="section" id="projects">
       <div class="wrap">
         <h2>Featured Projects</h2>
-        <article class="project">
-          <div class="meta"><span>Team Project</span><span>Jul – Aug 2026</span></div>
-          <h3>QuantMesh – Multi-Agent Portfolio Optimization &amp; Financial Risk Analytics</h3>
-          <p class="stack">Python, SQL, LangGraph, RAG</p>
-          <ul>
-            <li>Built a five-agent system to process market data, forecast returns, analyze documents and allocate investments.</li>
-            <li>Combined 37,020 stock records from 30 NSE companies with Nifty 50 data to create 20 financial features.</li>
-            <li>Compared five strategies over 315 backtest rebalances. Minimum variance returned 33.71% cumulatively, versus 21.34% for equal weighting.</li>
-          </ul>
-        </article>
-        <article class="project">
-          <div class="meta"><span>Team Project</span><span>Jun – Aug 2026</span></div>
-          <h3>CreditWise AI – Credit Risk Modeling &amp; Loan Portfolio Optimization</h3>
-          <p class="stack">Python, SQL, CatBoost, SHAP, Binary Linear Programming</p>
-          <ul>
-            <li>Analyzed 642,073 Lending Club loans and compared six classifiers. Calibrated CatBoost scored 0.677 ROC-AUC on 30,818 test loans.</li>
-            <li>Used SHAP to explain individual predictions and tested how defaults, loss severity and funding costs affected the portfolio.</li>
-            <li>Optimized a $138.3 million lending budget under five constraints. Simulated profit rose 6.4% ($650,000) over traditional rules, with higher credit risk.</li>
-          </ul>
-        </article>
-        <article class="project">
-          <div class="meta"><span>Self Project</span><span>Apr – Jul 2026</span></div>
-          <h3>DocWise AI – Multimodal Document Analysis Using RAG</h3>
-          <p class="stack">PyMuPDF, MiniLM, FAISS, BM25, Streamlit</p>
-          <ul>
-            <li>Built a Streamlit app that answers questions about financial documents and research papers with page-level citations.</li>
-            <li>Combined keyword and vector search using reciprocal rank fusion and a cross-encoder. Recall@5 rose from 55.3% to 66.9% on 236 QASPER queries.</li>
-            <li>Tested retrieval on 1,000 financial questions. Recall@5 reached 81.0% on FinQA and 98.4% on TAT-QA.</li>
-          </ul>
-        </article>
+        <div class="projects cards">
+          <article class="project">
+            <div class="meta"><span>Team Project</span><span>Jul – Aug 2026</span></div>
+            <h3>QuantMesh – Multi-Agent Portfolio Optimization &amp; Financial Risk Analytics</h3>
+            <p class="stack">Python, SQL, LangGraph, RAG</p>
+            <ul>
+              <li>Built a five-agent system to process market data, forecast returns, analyze documents and allocate investments.</li>
+              <li>Combined 37,020 stock records from 30 NSE companies with Nifty 50 data to create 20 financial features.</li>
+              <li>Compared five strategies over 315 backtest rebalances. Minimum variance returned 33.71% cumulatively, versus 21.34% for equal weighting.</li>
+            </ul>
+          </article>
+          <article class="project">
+            <div class="meta"><span>Team Project</span><span>Jun – Aug 2026</span></div>
+            <h3>CreditWise AI – Credit Risk Modeling &amp; Loan Portfolio Optimization</h3>
+            <p class="stack">Python, SQL, CatBoost, SHAP, Binary Linear Programming</p>
+            <ul>
+              <li>Analyzed 642,073 Lending Club loans and compared six classifiers. Calibrated CatBoost scored 0.677 ROC-AUC on 30,818 test loans.</li>
+              <li>Used SHAP to explain individual predictions and tested how defaults, loss severity and funding costs affected the portfolio.</li>
+              <li>Optimized a $138.3 million lending budget under five constraints. Simulated profit rose 6.4% ($650,000) over traditional rules, with higher credit risk.</li>
+            </ul>
+          </article>
+          <article class="project">
+            <div class="meta"><span>Self Project</span><span>Apr – Jul 2026</span></div>
+            <h3>DocWise AI – Multimodal Document Analysis Using RAG</h3>
+            <p class="stack">PyMuPDF, MiniLM, FAISS, BM25, Streamlit</p>
+            <ul>
+              <li>Built a Streamlit app that answers questions about financial documents and research papers with page-level citations.</li>
+              <li>Combined keyword and vector search using reciprocal rank fusion and a cross-encoder. Recall@5 rose from 55.3% to 66.9% on 236 QASPER queries.</li>
+              <li>Tested retrieval on 1,000 financial questions. Recall@5 reached 81.0% on FinQA and 98.4% on TAT-QA.</li>
+            </ul>
+          </article>
+          <article class="project" id="thesis">
+            <div class="meta"><span>IIT Delhi Thesis</span><span>Aug – Nov 2026</span></div>
+            <h3>Predictive Modeling Using Machine Learning – Regression and Classification</h3>
+            <p class="stack">XGBoost, Clustering, Supervised Learning</p>
+            <ul>
+              <li>Studied whether grouping similar deliveries improved predictions across 45,584 food delivery records under the supervision of Dr. Bhawani Sankar Panda.</li>
+              <li>On 6,826 unseen records, the global XGBoost model achieved a mean absolute error of 3.21 minutes and 79.26% classification accuracy.</li>
+              <li>Cluster-specific regression outperformed the global model in four of eight clusters.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section" id="experience">
       <div class="wrap">
         <h2>Research &amp; Education</h2>
-        <article class="project">
-          <div class="meta"><span>IIT Delhi Thesis</span><span>Aug – Nov 2026</span></div>
-          <h3>Predictive Modeling Using Machine Learning – Regression and Classification</h3>
-          <p class="stack">XGBoost, Clustering, Supervised Learning</p>
-          <ul>
-            <li>Studied whether grouping similar deliveries improved predictions across 45,584 food delivery records under the supervision of Dr. Bhawani Sankar Panda.</li>
-            <li>On 6,826 unseen records, the global XGBoost model achieved a mean absolute error of 3.21 minutes and 79.26% classification accuracy.</li>
-            <li>Cluster-specific regression outperformed the global model in four of eight clusters.</li>
-          </ul>
-        </article>
-        <div class="education">
-          <div class="item"><h3>M.Sc. Mathematics</h3><div class="org">Indian Institute of Technology Delhi</div></div>
+        <div class="education cards">
+          <div class="item">
+            <h3>M.Sc. Mathematics</h3>
+            <div class="org">Indian Institute of Technology Delhi</div>
+            <a href="#thesis">View IIT Delhi thesis</a>
+          </div>
           <div class="item"><h3>B.Sc. Mathematics</h3><div class="org">Kumar Kalika Memorial College, Jamui</div><div class="date">2024</div></div>
           <div class="item"><h3>Class XII · BSEB</h3><div class="org">Government Girls Senior Secondary School, Laxmipur</div><div class="date">2021</div></div>
           <div class="item"><h3>Class X · BSEB</h3><div class="org">R Kanya High School, Laxmipur, Jamui</div><div class="date">2019</div></div>
@@ -144,7 +150,7 @@
     <section class="section" id="courses">
       <div class="wrap">
         <h2>Coursework</h2>
-        <div class="courses">
+        <div class="courses cards">
           <div class="box">
             <h3>IIT Delhi</h3>
             <div class="tags">
