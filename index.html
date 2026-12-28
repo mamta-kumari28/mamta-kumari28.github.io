@@ -1,104 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Mamta Kumari — Mathematics postgraduate at IIT Delhi working across machine learning, deep learning, RAG systems and optimization." />
-  <title>Mamta Kumari | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamta Kumari | Data Scientist</title>
+<meta name="description" content="Portfolio of Mamta Kumari, M.Sc. Mathematics student at IIT Delhi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16; --bg2:#0d1424; --card:#101a2e; --line:#1f2d4a;
+  --text:#e6ecf8; --muted:#8a98b8; --accent:#4dd4ff; --accent2:#8b7bff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:'Space Grotesk',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,11,22,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#041018;font-size:.85rem}
+.logo small{color:var(--muted);font-weight:400;font-size:.85rem}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--muted);font-size:.95rem;transition:color .2s}
+nav ul a:hover{color:var(--text)}
+
+/* hero */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+#net{position:absolute;inset:0;width:100%;height:100%}
+#hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:99px;font-size:.85rem;color:var(--muted);margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 10px #3ddc97}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:20px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.12rem;max-width:520px;margin-bottom:32px}
+.lead strong{color:var(--text)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:12px 26px;border-radius:10px;font-weight:500;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#041018;border:0;font-weight:700}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.photo{justify-self:center;width:min(340px,80vw);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from 180deg,var(--accent),var(--accent2),var(--accent));box-shadow:0 0 70px rgba(77,212,255,.2)}
+.photo .inner{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg2);display:grid;place-items:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .ph{color:var(--muted);font-size:.9rem;text-align:center;padding:20px}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.8rem}
+
+/* sections */
+section.s{padding:96px 0}
+section.alt{background:var(--bg2)}
+.kicker{color:var(--accent);font-size:.9rem;font-weight:500;margin-bottom:6px}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:44px;letter-spacing:-.01em}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.box h3{font-size:1.05rem;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:.82rem;padding:5px 12px;border-radius:99px;background:rgba(77,212,255,.07);border:1px solid rgba(77,212,255,.2);color:#b9ecff}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;transition:border-color .25s,transform .25s}
+.proj:hover{border-color:var(--accent);transform:translateY(-4px)}
+.proj .tag{font-size:.78rem;color:var(--accent2);margin-bottom:8px}
+.proj h3{font-size:1.2rem;line-height:1.3;margin-bottom:6px}
+.proj .stack{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.proj ul{padding-left:18px;color:#c3cde4;font-size:.93rem}
+.proj li{margin-bottom:8px}
+.proj .cat{margin-top:auto;padding-top:16px;font-size:.8rem;color:var(--muted)}
+.sub{font-size:1.15rem;color:var(--muted);margin:48px 0 20px;font-family:'Space Grotesk',sans-serif}
+.sub:first-of-type{margin-top:0}
+
+/* timeline */
+.timeline{position:relative;max-width:820px;margin:0 auto;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.item{position:relative;margin-bottom:36px}
+.item:before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.item h3{font-size:1.2rem}
+.item .org{color:var(--accent);font-size:.95rem}
+.item .date{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.item ul{padding-left:18px;color:#c3cde4;font-size:.95rem}
+.item li{margin-bottom:6px}
+.item p{color:#c3cde4;font-size:.95rem;margin-bottom:8px}
+
+/* courses */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.box ul{padding-left:18px;color:#c3cde4;font-size:.93rem}
+.box li{margin-bottom:8px}
+.box li small{color:var(--muted)}
+
+/* contact */
+#contact{text-align:center}
+#contact h2{margin-bottom:14px}
+#contact p{color:var(--muted);margin-bottom:30px}
+.links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 24px;border-top:1px solid var(--line)}
+
+@media(max-width:800px){
+  nav ul{gap:16px}.logo small{display:none}
+  #hero .wrap{grid-template-columns:1fr;text-align:center}
+  .lead{margin-inline:auto}.btns{justify-content:center}
+  .photo{order:-1;width:230px}
+  .scroll{display:none}
+}
+@media(max-width:480px){nav ul li:nth-child(3){display:none} .tags span{max-width:100%;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:540px){nav ul{gap:10px}nav ul a{font-size:.82rem}.logo{font-size:0}.logo b{font-size:1rem}}
+</style>
 </head>
 <body>
-  <div class="noise"></div>
-  <header class="nav-wrap">
-    <nav class="nav container">
-      <a class="brand" href="#home">MK<span>.</span></a>
-      <button class="menu-btn" aria-label="Toggle navigation">☰</button>
-      <div class="nav-links">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
 
-  <main>
-    <section id="home" class="hero container section">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">HELLO, I'M</p>
-        <h1>Mamta <span>Kumari</span></h1>
-        <h2>Mathematics @ IIT Delhi <span class="dot">•</span> Machine Learning</h2>
-        <p class="lead">I build data-driven systems at the intersection of machine learning, deep learning, retrieval-augmented generation and mathematical optimization.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#projects">Explore my work</a>
-          <a class="btn ghost" href="https://github.com/mamta-kumari28" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/mamta-singh-815115398" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        </div>
-      </div>
-      <div class="hero-card reveal">
-        <div class="orb"></div>
-        <div class="terminal">
-          <div class="terminal-top"><i></i><i></i><i></i></div>
-          <p><span>$</span> whoami</p><strong>Mamta Kumari</strong>
-          <p><span>$</span> focus</p><strong>ML · Deep Learning · RAG · Optimization</strong>
-          <p><span>$</span> institute</p><strong>IIT Delhi</strong>
-        </div>
-      </div>
-    </section>
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><b>MK</b>Mamta Kumari <small>Data Scientist</small></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <section id="about" class="section container">
-      <div class="section-head reveal"><p>01 / ABOUT</p><h2>Building with mathematics<br>and intelligent systems.</h2></div>
-      <div class="about-grid reveal">
-        <p>I am an M.Sc. Mathematics student at the Indian Institute of Technology Delhi with hands-on work in predictive modeling, computer vision, financial AI, graph algorithms and portfolio optimization.</p>
-        <div class="stats"><div><strong>5</strong><span>Featured projects</span></div><div><strong>30K+</strong><span>Images in a DL project</span></div><div><strong>AIR 280</strong><span>JAM Mathematics</span></div></div>
+<header id="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="badge"><i></i>Mathematics · IIT Delhi</div>
+      <h1>Hi, I'm <span>Mamta Kumari</span></h1>
+      <p class="lead">I’m an M.Sc. Mathematics student at <strong>IIT Delhi</strong>. I use machine learning and mathematical optimization to study credit risk, build portfolios and find answers in financial documents.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View Work</a>
+        <a class="btn" href="#contact">Contact Me</a>
       </div>
-    </section>
+    </div>
 
-    <section id="skills" class="section skills-section">
-      <div class="container">
-        <div class="section-head reveal"><p>02 / TECHNICAL ARSENAL</p><h2>Tools I work with.</h2></div>
-        <div class="skill-grid reveal">
-          <article><span>01</span><h3>Languages</h3><p>Python · SQL · C · LaTeX</p></article>
-          <article><span>02</span><h3>ML / Data</h3><p>Scikit-learn · PyTorch · Keras · NumPy · Pandas</p></article>
-          <article><span>03</span><h3>AI / Vision</h3><p>LangChain · RAG · CNNs · OpenCV · Gemini API</p></article>
-          <article><span>04</span><h3>Engineering</h3><p>Flask · Streamlit · ChromaDB · CVXPY · PyPDF</p></article>
-          <article><span>05</span><h3>Algorithms</h3><p>Graph Theory · BFS · DFS · Dijkstra · Complexity Analysis</p></article>
-          <article><span>06</span><h3>Software</h3><p>Jupyter Notebook · Google Colab · Tableau</p></article>
-        </div>
+    <div class="photo">
+      <div class="inner">
+<img alt="Mamta Kumari" src="data:image/jpeg;base64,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">
       </div>
-    </section>
+    </div>
+  </div>
+  <div class="scroll">Scroll</div>
+</header>
 
-    <section id="projects" class="section container">
-      <div class="section-head reveal"><p>03 / FEATURED PROJECTS</p><h2>Selected work.</h2></div>
-      <div class="projects">
-        <article class="project reveal"><div class="project-num">01</div><div><p class="tag">RAG · FINANCE · OPTIMIZATION</p><h3>FinSight AI</h3><p>RAG-powered financial document assistant using LangChain and Gemini API, semantic retrieval with ChromaDB, automated parsing, and Markowitz portfolio optimization with CVXPY.</p><div class="chips"><span>LangChain</span><span>Gemini</span><span>ChromaDB</span><span>CVXPY</span></div></div></article>
-        <article class="project reveal"><div class="project-num">02</div><div><p class="tag">MULTI-AGENT RAG · QUANT</p><h3>QuantMesh</h3><p>Four-agent pipeline for research, risk, optimization and execution across 8 assets and 756 trading days, including VaR/CVaR analysis and a 44-point efficient frontier.</p><div class="chips"><span>RAG</span><span>VaR/CVaR</span><span>Markowitz</span><span>CVXPY</span></div></div></article>
-        <article class="project reveal"><div class="project-num">03</div><div><p class="tag">DEEP LEARNING · COMPUTER VISION</p><h3>Chest X-Ray Diagnosis</h3><p>Custom CNN for COVID-19 detection trained on 30,000+ X-ray images, reaching 86.29% validation accuracy and deployed through a Streamlit inference interface.</p><div class="chips"><span>CNN</span><span>Streamlit</span><span>Data Augmentation</span></div></div></article>
-        <article class="project reveal"><div class="project-num">04</div><div><p class="tag">DSA · GRAPH ALGORITHMS</p><h3>Graph-Based Pathfinding System</h3><p>Implemented BFS, DFS and Dijkstra from scratch with custom data structures; tested across 30 graphs with a reported 13.85 ms runtime on 1,600 nodes.</p><div class="chips"><span>BFS</span><span>DFS</span><span>Dijkstra</span><span>Python</span></div></div></article>
-        <article class="project reveal"><div class="project-num">05</div><div><p class="tag">DEEP LEARNING · MRI</p><h3>Brain Tumor Classification</h3><p>CNN built from scratch for MRI brain-tumor classification using normalization and data augmentation, achieving 75.89% test accuracy.</p><div class="chips"><span>CNN</span><span>Image Classification</span><span>Deep Learning</span></div></div></article>
-      </div>
-    </section>
+<section class="s" id="about">
+  <div class="wrap">
+    <div class="kicker">Expertise</div>
+    <h2>Technical Skills</h2>
+    <div class="skills">
+<div class="box"><h3>Programming</h3><div class="tags"><span>Python</span><span>SQL</span></div></div>
+<div class="box"><h3>Data Analytics</h3><div class="tags"><span>NumPy</span><span>Pandas</span><span>EDA</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Tableau</span></div></div>
+<div class="box"><h3>Machine Learning</h3><div class="tags"><span>Scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span><span>SHAP</span></div></div>
+<div class="box"><h3>Deep Learning</h3><div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span></div></div>
+<div class="box"><h3>Document Retrieval</h3><div class="tags"><span>RAG</span><span>FAISS</span><span>BM25</span><span>Sentence Transformers</span></div></div>
+<div class="box"><h3>AI Agents</h3><div class="tags"><span>LangGraph</span><span>Multi-Agent Systems</span></div></div>
+<div class="box"><h3>Databases</h3><div class="tags"><span>MySQL</span><span>MongoDB</span></div></div>
+<div class="box"><h3>Development</h3><div class="tags"><span>Git</span><span>GitHub</span><span>Jupyter Notebook</span><span>Google Colab</span></div></div>
+<div class="box"><h3>Deployment</h3><div class="tags"><span>Streamlit</span><span>Flask</span><span>AWS EC2</span><span>Amazon S3</span></div></div>
+<div class="box"><h3>MLOps</h3><div class="tags"><span>MLflow</span><span>Docker</span><span>DVC</span></div></div>
+</div></div></section>
+<section class="s alt" id="projects">
+  <div class="wrap">
+    <div class="kicker">Portfolio</div>
+    <h2>Featured Projects</h2>
+<div class="projects">
+<article class="proj">
+ <div class="tag">Team Project</div>
+ <h3>QuantMesh – Multi-Agent Portfolio Optimization &amp; Financial Risk Analytics</h3>
+ <div class="stack">Python, SQL, LangGraph, RAG</div>
+ <ul><li>Built a five-agent system to process market data, forecast returns, analyze documents and allocate investments.</li><li>Combined 37,020 stock records from 30 NSE companies with Nifty 50 data to create 20 financial features.</li><li>Compared five strategies over 315 backtest rebalances. Minimum variance returned 33.71% cumulatively, versus 21.34% for equal weighting.</li></ul><div class="cat">Jul – Aug 2026</div></article>
+<article class="proj">
+ <div class="tag">Team Project</div>
+ <h3>CreditWise AI – Credit Risk Modeling &amp; Loan Portfolio Optimization</h3>
+ <div class="stack">Python, SQL, CatBoost, SHAP, Binary Linear Programming</div>
+ <ul><li>Analyzed 642,073 Lending Club loans and compared six classifiers. Calibrated CatBoost scored 0.677 ROC-AUC on 30,818 test loans.</li><li>Used SHAP to explain individual predictions and tested how defaults, loss severity and funding costs affected the portfolio.</li><li>Optimized a $138.3 million lending budget under five constraints. Simulated profit rose 6.4% ($650,000) over traditional rules, with higher credit risk.</li></ul><div class="cat">Jun – Aug 2026</div></article>
+<article class="proj">
+ <div class="tag">Self Project</div>
+ <h3>DocWise AI – Multimodal Document Analysis Using RAG</h3>
+ <div class="stack">PyMuPDF, MiniLM, FAISS, BM25, Streamlit</div>
+ <ul><li>Built a Streamlit app that answers questions about financial documents and research papers with page-level citations.</li><li>Combined keyword and vector search using reciprocal rank fusion and a cross-encoder. Recall@5 rose from 55.3% to 66.9% on 236 QASPER queries.</li><li>Tested retrieval on 1,000 financial questions. Recall@5 reached 81.0% on FinQA and 98.4% on TAT-QA.</li></ul><div class="cat">Apr – Jul 2026</div></article>
+<article class="proj">
+ <div class="tag">IIT Delhi Thesis</div>
+ <h3>Predictive Modeling Using Machine Learning – Regression and Classification</h3>
+ <div class="stack">XGBoost, Clustering, Supervised Learning</div>
+ <ul><li>Studied whether grouping similar deliveries improved predictions across 45,584 food delivery records under the supervision of Dr. Bhawani Sankar Panda.</li><li>On 6,826 unseen records, the global XGBoost model achieved a mean absolute error of 3.21 minutes and 79.26% classification accuracy.</li><li>Cluster-specific regression outperformed the global model in four of eight clusters.</li></ul><div class="cat">Aug – Nov 2026</div></article>
+</div></div></section>
+<section class="s" id="experience">
+  <div class="wrap">
+    <div class="kicker">Journey</div>
+    <h2>Education</h2>
+    <div class="timeline">
+<div class="item"><h3>M.Sc. Mathematics</h3><div class="org">Indian Institute of Technology Delhi</div></div>
+<div class="item"><h3>B.Sc. Mathematics</h3><div class="org">Kumar Kalika Memorial College, Jamui</div><div class="date">2024</div></div>
+<div class="item"><h3>Class XII · BSEB</h3><div class="org">Government Girls Senior Secondary School, Laxmipur</div><div class="date">2021</div></div>
+<div class="item"><h3>Class X · BSEB</h3><div class="org">R Kanya High School, Laxmipur, Jamui</div><div class="date">2019</div></div>
+</div></div></section>
+<section class="s alt" id="courses">
+  <div class="wrap">
+    <div class="kicker">Learning</div>
+    <h2>Coursework</h2>
+    <div class="cols">
+      <div class="box">
+        <h3>IIT Delhi</h3>
+<div class="tags"><span>Functional Analysis</span><span>Ordinary Differential Equations</span><span>Professional Ethics in Mathematics</span><span>Statistical Inference</span><span>Mathematical Programming</span><span>Algebra</span><span>Introduction to Computer Programming</span><span>Introduction to Probability</span><span>Real Analysis</span><span>Linear Algebra</span><span>Strategic Design Management</span><span>Data Structures for Applied Mathematics</span><span>Discrete Mathematical Structures</span><span>Foundations of Statistical Learning</span><span>M.Sc. Project Part I</span></div>
+</div><div class="box"><h3>Additional Courses</h3><ul>
+<li>Deep Learning Specialization – DeepLearning.AI</li>
+<li>Supervised Machine Learning – IBM</li>
+<li>EDA for Machine Learning – IBM</li>
+</ul></div></div></div></section>
+<section class="s" id="contact">
+  <div class="wrap">
+    <h2>Let's Connect</h2>
+<p>Interested in my projects or a collaboration? Get in touch on LinkedIn or explore my work on GitHub.</p>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/mamta-singh-815115398" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/mamta-kumari28" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
 
-    <section class="section thesis-section">
-      <div class="container thesis reveal"><p class="eyebrow">IIT DELHI THESIS</p><h2>Predictive Modeling Using Machine Learning:<br><span>Regression and Classification</span></h2><p>End-to-end supervised ML pipeline spanning preprocessing, EDA, feature engineering, hyperparameter optimization and cross-validation. Models included Linear/Logistic Regression, KNN, Decision Tree, Random Forest, SVM and XGBoost.</p><small>Supervisor · Dr. Bhawani Sankar Panda</small></div>
-    </section>
+<footer>© 2026 Mamta Kumari. All rights reserved.</footer>
 
-    <section id="education" class="section container">
-      <div class="section-head reveal"><p>04 / EDUCATION & ACHIEVEMENTS</p><h2>Academic journey.</h2></div>
-      <div class="timeline reveal">
-        <article><span class="year">Current</span><div><h3>M.Sc. in Mathematics</h3><p>Indian Institute of Technology Delhi</p></div></article>
-        <article><span class="year">2024</span><div><h3>B.Sc. in Mathematics</h3><p>Kumar Kalika Memorial College, Jamui · 66%</p></div></article>
-        <article><span class="year">2021</span><div><h3>BSEB +2</h3><p>Govt. Girls S.S. School, Laxmipur · 75%</p></div></article>
-        <article><span class="year">2019</span><div><h3>BSEB</h3><p>R Kanya High School, Laxmipur, Jamui · 66.6%</p></div></article>
-      </div>
-      <div class="achievement reveal"><strong>JAM Mathematics · AIR 280</strong><span>Merit-cum-Means (MCM) Scholarship recipient at IIT Delhi</span></div>
-    </section>
-
-    <section id="contact" class="section contact-section">
-      <div class="container contact reveal"><p class="eyebrow">05 / LET'S CONNECT</p><h2>Interested in data,<br>AI & meaningful problems.</h2><p>Explore my code or connect with me professionally.</p><div class="hero-actions"><a class="btn primary" href="https://github.com/mamta-kumari28" target="_blank" rel="noreferrer">GitHub ↗</a><a class="btn ghost" href="https://www.linkedin.com/in/mamta-singh-815115398" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div>
-    </section>
-  </main>
-  <footer><div class="container"><span>© <span id="year"></span> Mamta Kumari</span><a href="#home">Back to top ↑</a></div></footer>
-  <script src="script.js"></script>
+<script>
+/* Neural network background */
+(function(){
+  const c=document.getElementById('net'),x=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w,h,pts=[];
+  function size(){
+    w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;
+    const n=Math.min(90,Math.floor(w*h/16000));
+    pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
+  }
+  function draw(){
+    x.clearRect(0,0,w,h);
+    for(const p of pts){
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+    }
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.hypot(dx,dy);
+        if(d<140){x.strokeStyle='rgba(77,212,255,'+(0.22*(1-d/140))+')';x.lineWidth=1;x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[j].x,pts[j].y);x.stroke();}
+      }
+      x.fillStyle='rgba(139,123,255,.8)';x.beginPath();x.arc(pts[i].x,pts[i].y,2,0,7);x.fill();
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  size();draw();
+  addEventListener('resize',()=>{size();if(reduce)draw();});
+})();
+</script>
 </body>
 </html>
